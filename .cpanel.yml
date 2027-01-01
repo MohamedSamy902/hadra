@@ -1,0 +1,9 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=${DEPLOYPATH:-$HOME/public_html}
+    - /bin/mkdir -p "$DEPLOYPATH/css" "$DEPLOYPATH/js" "$DEPLOYPATH/assets"
+    - /bin/cp -f index.html .htaccess "$DEPLOYPATH/"
+    - /bin/cp -Rf css/. "$DEPLOYPATH/css/"
+    - /bin/cp -Rf js/. "$DEPLOYPATH/js/"
+    - /bin/cp -Rf assets/. "$DEPLOYPATH/assets/"
