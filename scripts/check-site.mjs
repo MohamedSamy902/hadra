@@ -10,6 +10,9 @@ const required = [
   "assets/logo.jpg",
   "assets/favicon.png",
   "assets/apple-touch-icon.png",
+  ".htaccess",
+  ".cpanel.yml",
+  ".github/workflows/deploy-cpanel.yml",
 ];
 
 const failures = [];
@@ -30,6 +33,8 @@ const checks = [
   ["green brand", css.includes("--green-800")],
   ["gold brand", css.includes("--gold-500")],
   ["no invented phone", !/\b01\d{9}\b/.test(html)],
+  ["cpanel copies index", readFileSync(resolve(root, ".cpanel.yml"), "utf8").includes("index.html")],
+  ["deploy workflow", readFileSync(resolve(root, ".github/workflows/deploy-cpanel.yml"), "utf8").includes("CPANEL_FTP_SERVER")],
 ];
 
 for (const [name, ok] of checks) {
